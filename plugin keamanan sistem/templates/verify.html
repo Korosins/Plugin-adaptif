@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi OTP</title>
+    <style>
+        /* CSS Anda diintegrasikan di sini */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            text-align: center; /* OTP lebih baik di tengah */
+            font-size: 1.2em;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0078D7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        .message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .error {
+            background-color: #fce4e4;
+            color: #d32f2f;
+            border: 1px solid #d32f2f;
+        }
+        .info {
+            background-color: #f0f8ff;
+            color: #333;
+            border: 1px solid #a8c8e1;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <form method="POST" action="{{ url_for('verify') }}">
+        <h2>Verifikasi OTP</h2>
+
+        {% if error %}
+        <div class="message error">{{ error }}</div>
+        {% endif %}
+        
+        <div class="message info">Kode (untuk demo: 123456) telah dikirim.</div>
+
+        <label for="otp">Masukkan Kode OTP:</label>
+        <input name="otp" id="otp" required maxlength="6" pattern="\d{6}"><br>
+        
+        <button type="submit">Verifikasi</button>
+    </form>
+</body>
+</html>

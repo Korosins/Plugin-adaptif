@@ -1,0 +1,62 @@
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
+
+db = SQLAlchemy()
+
+class User(db.Model):
+    __tablename__ = 'users'
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
+    last_ip = db.Column(db.String(120))
+    otp = db.Column(db.String(6))
+    is_frozen = db.Column(db.Boolean, default=False)
+    freeze_until = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+class LoginAttempt(db.Model):
+    __tablename__ = 'login_attempts'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False)
+    ip = db.Column(db.String(120), nullable=False)
+    timestamp = db.Column(db.DateTime, default=datetime.now)
+
+class AuditLog(db.Model):
+    __tablename__ = 'audit_logs'
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False)
+    action = db.Column(db.String(120))
+    detail = db.Column(db.Text)
+    timestamp = db.Column(db.DateTime, default=datetime.now)
+    
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Halaman Tes Login</title>
+</head>
+<body>
+    <h1>TEST SUKSES: JIKA ANDA MELIHAT INI, FLASK BERHASIL MEMBACA TEMPLATE.</h1>
+    <p>Sekarang Anda bisa menambahkan formulir login dan style.</p>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Aplikasi</title>
+    <link rel="stylesheet" href="styles/style.css"> 
+</head>
+<body>
+    <form method="POST" action="/login">
+        <h2>Login</h2>
+        Username: <input name="username" required><br>
+        Password: <input name="password" type="password" required><br>
+        <button type="submit">Login</button>
+    </form>
+    
+    <a href="register.html">Daftar Akun</a>
+</body>
+</html>
